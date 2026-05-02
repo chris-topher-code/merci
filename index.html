@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You Sylvain-T!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .bg-gradient {
+            background: linear-gradient(135deg, #002395 0%, #1a1a2e 50%, #0d1b3e 100%);
+        }
+
+        .bg-flag-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(to right,
+                rgba(0, 35, 149, 0.3) 0%,
+                rgba(0, 35, 149, 0.15) 28%,
+                rgba(255, 255, 255, 0.1) 33%,
+                rgba(255, 255, 255, 0.12) 50%,
+                rgba(255, 255, 255, 0.1) 55%,
+                rgba(237, 41, 57, 0.15) 66%,
+                rgba(237, 41, 57, 0.3) 80%,
+                rgba(237, 41, 57, 0.45) 100%);
+            pointer-events: none;
+        }
+
+        .bg-eiffel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.pexels.com/photos/29831752/pexels-photo-29831752.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-repeat: no-repeat;
+            background-position: center 15%;
+            background-size: cover;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .bg-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 3rem 4rem;
+            max-width: 700px;
+            width: 90vw;
+        }
+
+        .handwriting-wrapper {
+            margin-bottom: 2.5rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .handwriting-svg {
+            width: 100%;
+            max-width: 550px;
+            height: 90px;
+            overflow: visible;
+        }
+
+        .handwriting-svg text {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            font-size: 72px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 1.5;
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            filter: drop-shadow(0 0 12px rgba(255,255,255,0.3));
+        }
+
+        .handwriting-svg text.animate {
+            animation: drawText 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+                       fillText 0.8s ease-in 2.2s forwards;
+        }
+
+        @keyframes drawText {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes fillText {
+            to {
+                fill: rgba(255, 255, 255, 0.95);
+            }
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 2.5s forwards;
+        }
+
+        .text-line {
+            font-size: clamp(1.6rem, 4.5vw, 3rem);
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin: 0.5rem 0;
+            opacity: 0;
+            line-height: 1.4;
+        }
+
+        .text-french {
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2.8s forwards;
+            background: linear-gradient(135deg, #ffffff 0%, #d0d0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-english {
+            font-size: clamp(1.5rem, 4vw, 2.6rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            animation: fadeInUp 1s ease-out 3.2s forwards;
+        }
+
+        .text-chinese {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: clamp(1.4rem, 3.8vw, 2.4rem);
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 3.6s forwards;
+            background: linear-gradient(135deg, #ffffff 0%, #ffe0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 2rem 1.5rem;
+            }
+            .handwriting-svg text {
+                font-size: 52px;
+            }
+            .handwriting-wrapper {
+                min-height: 60px;
+            }
+            .handwriting-svg {
+                height: 65px;
+            }
+            .bg-eiffel {
+                width: 200px;
+            }
+            .bg-eiffel svg {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-layer bg-gradient"></div>
+    <div class="bg-flag-overlay"></div>
+    <div class="bg-eiffel"></div>
+
+    <div class="bg-stars" id="stars"></div>
+
+    <div class="container">
+        <div class="handwriting-wrapper">
+            <svg class="handwriting-svg" viewBox="0 0 550 90">
+                <text x="50%" y="70" text-anchor="middle" id="handwritingText">Merci Sylvain</text>
+            </svg>
+        </div>
+        <div class="divider"></div>
+        <div class="text-line text-french">Merci Sylvain-T!</div>
+        <div class="text-line text-english">Thank You Sylvain-T!</div>
+        <div class="text-line text-chinese">谢谢 Sylvain-T！</div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (2 + Math.random() * 3) + 's';
+            document.getElementById('stars').appendChild(star);
+        }
+
+        window.addEventListener('load', () => {
+            const text = document.getElementById('handwritingText');
+            const length = text.getComputedTextLength();
+            text.style.strokeDasharray = length;
+            text.style.strokeDashoffset = length;
+            requestAnimationFrame(() => {
+                text.classList.add('animate');
+            });
+        });
+    </script>
+</body>
+</html>
